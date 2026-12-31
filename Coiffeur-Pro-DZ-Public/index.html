@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#18181B" />
+  <meta name="description" content="Coiffeur Pro DZ — حجز موعد حلاقة في باتنة، الجزائر. اليوم وغداً فقط." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" />
+  <title>Coiffeur Pro DZ — Batna, Algérie</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Pinned version + SRI: never use @latest for a third-party script. -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" integrity="sha384-hJnF5AwidE18GSWTAGHv3ByzzvfNZ1Tcx5y1UUV3WkauuMCEzBJBMSwSt/PUPXnM" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="booking-core.js" defer></script>
+  <script src="demo-core.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body data-page="booking">
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="Coiffeur Pro DZ — Batna, Algérie — الصفحة الرئيسية">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="bladeA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FAFAF9" />
+              <stop offset="48%" stop-color="#D6D3D1" />
+              <stop offset="100%" stop-color="#A8A29E" />
+            </linearGradient>
+            <linearGradient id="bladeB" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F5F5F4" />
+              <stop offset="52%" stop-color="#C8C5C1" />
+              <stop offset="100%" stop-color="#A8A29E" />
+            </linearGradient>
+            <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D97706" />
+              <stop offset="100%" stop-color="#92400E" />
+            </linearGradient>
+            <filter id="markShadow" x="-30%" y="-30%" width="160%" height="170%">
+              <feDropShadow dx="0" dy="3" stdDeviation="2.4" flood-color="#000000" flood-opacity="0.45" />
+            </filter>
+          </defs>
+          <g filter="url(#markShadow)">
+            <path d="M13 11.5 24.5 8.5 47.5 41.5 42.5 47Z" fill="url(#bladeA)" />
+            <path d="M51 11.5 39.5 8.5 16.5 41.5 21.5 47Z" fill="url(#bladeB)" />
+            <circle cx="32" cy="31" r="4.6" fill="url(#brassGrad)" />
+            <circle cx="18.5" cy="49.5" r="7.2" fill="none" stroke="url(#brassGrad)" stroke-width="3.2" />
+            <circle cx="45.5" cy="49.5" r="7.2" fill="none" stroke="url(#brassGrad)" stroke-width="3.2" />
+            <path d="M23 44 18.5 49.5M41 44l4.5 5.5" stroke="#E7E5E4" stroke-width="2.4" stroke-linecap="round" />
+          </g>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-title">Coiffeur Pro DZ</span>
+          <span class="brand-location">
+            <i data-lucide="map-pin"></i>
+            Batna, Algérie
+          </span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <span class="demo-pill"><i data-lucide="flask-conical"></i> نسخة تجريبية</span>
+        <span class="status-pill is-loading" id="openStatus" dir="ltr" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="openStatusText">Checking hours…</span>
+        </span>
+        <a class="admin-link" href="./admin.html">
+          <i data-lucide="layout-dashboard"></i>
+          لوحة الحلاق
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="float-layer float-layer--hero" aria-hidden="true">
+        <div class="float-obj float-obj--scissors">
+          <div class="float-obj__bob">
+            <div class="float-obj__art">
+              <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="scBrassA" x1="28" y1="18" x2="132" y2="142" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FCD34D" />
+                    <stop offset=".18" stop-color="#F59E0B" />
+                    <stop offset=".42" stop-color="#B45309" />
+                    <stop offset=".62" stop-color="#D97706" />
+                    <stop offset=".82" stop-color="#92400E" />
+                    <stop offset="1" stop-color="#F59E0B" />
+                  </linearGradient>
+                  <linearGradient id="scBrassB" x1="132" y1="18" x2="28" y2="142" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FDE68A" />
+                    <stop offset=".22" stop-color="#D97706" />
+                    <stop offset=".48" stop-color="#92400E" />
+                    <stop offset=".7" stop-color="#B45309" />
+                    <stop offset="1" stop-color="#F59E0B" />
+                  </linearGradient>
+                  <linearGradient id="scEdge" x1="80" y1="20" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FEF3C7" stop-opacity=".9" />
+                    <stop offset="1" stop-color="#FDE68A" stop-opacity="0" />
+                  </linearGradient>
+                  <radialGradient id="scScrew" cx=".35" cy=".3" r=".8">
+                    <stop stop-color="#FEF3C7" />
+                    <stop offset=".45" stop-color="#D97706" />
+                    <stop offset="1" stop-color="#7C2D12" />
+                  </radialGradient>
+                </defs>
+                <g opacity=".35" transform="translate(2.5 3.5)">
+                  <path d="M78 84 30 22c-3-4 2-9 7-5l51 57z" fill="#7C2D12" />
+                  <path d="M82 84 130 22c3-4-2-9-7-5l-51 57z" fill="#7C2D12" />
+                  <path d="M76 88c-8 14-16 22-28 30" stroke="#7C2D12" stroke-width="9" stroke-linecap="round" />
+                  <path d="M84 88c8 14 16 22 28 30" stroke="#7C2D12" stroke-width="9" stroke-linecap="round" />
+                  <ellipse cx="45" cy="126" rx="15" ry="17" transform="rotate(-16 45 126)" stroke="#7C2D12" stroke-width="9" />
+                  <ellipse cx="115" cy="126" rx="15" ry="17" transform="rotate(16 115 126)" stroke="#7C2D12" stroke-width="9" />
+                </g>
+                <path d="M78 84 30 22c-3-4 2-9 7-5l51 57z" fill="url(#scBrassA)" />
+                <path d="M82 84 130 22c3-4-2-9-7-5l-51 57z" fill="url(#scBrassB)" />
+                <path d="M76 88c-8 14-16 22-28 30" stroke="url(#scBrassA)" stroke-width="9" stroke-linecap="round" />
+                <path d="M84 88c8 14 16 22 28 30" stroke="url(#scBrassB)" stroke-width="9" stroke-linecap="round" />
+                <ellipse cx="45" cy="126" rx="15" ry="17" transform="rotate(-16 45 126)" stroke="url(#scBrassA)" stroke-width="8" />
+                <ellipse cx="115" cy="126" rx="15" ry="17" transform="rotate(16 115 126)" stroke="url(#scBrassB)" stroke-width="8" />
+                <ellipse cx="45" cy="126" rx="15" ry="17" transform="rotate(-16 45 126)" stroke="#FDE68A" stroke-width="1.4" opacity=".7" />
+                <ellipse cx="115" cy="126" rx="15" ry="17" transform="rotate(16 115 126)" stroke="#FDE68A" stroke-width="1.4" opacity=".55" />
+                <path d="M78 84 30 22c-3-4 2-9 7-5" stroke="url(#scEdge)" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M82 84 130 22c3-4-2-9-7-5" stroke="#FEF3C7" stroke-width="1.8" stroke-linecap="round" opacity=".55" />
+                <circle cx="80" cy="84" r="7.5" fill="url(#scScrew)" />
+                <circle cx="80" cy="84" r="7.5" stroke="#7C2D12" stroke-opacity=".45" stroke-width="1" />
+                <path d="M76.5 84h7" stroke="#7C2D12" stroke-width="1.6" stroke-linecap="round" opacity=".7" />
+              </svg>
+            </div>
+          </div>
+          <span class="float-obj__shadow"></span>
+        </div>
+
+        <span class="geo-ring geo-ring--hero-a"></span>
+        <span class="geo-ring geo-ring--hero-b"></span>
+        <span class="geo-line geo-line--hero"></span>
+        <span class="geo-dot geo-dot--hero"></span>
+      </div>
+
+      <div class="hero-copy">
+        <span class="eyebrow"><i data-lucide="sparkles"></i> باتنة · حلاقة احترافية</span>
+        <h1 id="heroTitle">حلاقة دقيقة.<br />وقتك محسوب.</h1>
+        <p>احجز موعدك في دقائق واختر الحلاق والوقت الذي يناسبك.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#booking">
+            <span>احجز موعداً تجريبياً</span>
+            <i data-lucide="arrow-left"></i>
+          </a>
+          <a class="secondary-btn" href="./admin.html">
+            <i data-lucide="layout-dashboard"></i>
+            افتح لوحة الحلاق
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span class="meta-pill"><i data-lucide="calendar-days"></i> اليوم وغداً فقط</span>
+          <span class="meta-pill"><i data-lucide="clock-3"></i> 09:00 — 21:00</span>
+          <span class="meta-pill" id="heroTodayLabel" dir="rtl"></span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <span class="stage-glow"></span>
+        <span class="stage-ring stage-ring--lg"></span>
+        <span class="stage-ring stage-ring--sm"></span>
+        <span class="stage-arc">
+          <svg viewBox="0 0 300 300" fill="none">
+            <defs>
+              <linearGradient id="stageArc" x1="42" y1="196" x2="228" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#B45309" stop-opacity="0" />
+                <stop offset=".45" stop-color="#B45309" stop-opacity=".55" />
+                <stop offset="1" stop-color="#D97706" stop-opacity=".2" />
+              </linearGradient>
+            </defs>
+            <path d="M42 196c18-92 92-152 186-148" stroke="url(#stageArc)" stroke-width="1.4" stroke-linecap="round" />
+            <circle cx="228" cy="48" r="3.5" fill="#B45309" />
+          </svg>
+        </span>
+
+        <div class="hero-preview">
+          <div class="preview-top">
+            <span class="preview-kicker">حجز جاهز</span>
+            <span class="preview-ticket" dir="ltr">BARB-K7M2QX</span>
+          </div>
+          <div class="preview-row">
+            <span>Coupe Simple</span>
+            <strong dir="ltr">14:30</strong>
+          </div>
+          <div class="preview-row preview-row--muted">
+            <span>Amine · Batna</span>
+            <span dir="ltr">400 DA</span>
+          </div>
+          <div class="preview-foot"><i data-lucide="badge-check"></i> تذكرة انتظار فورية</div>
+        </div>
+
+        <div class="float-obj float-obj--comb">
+          <div class="float-obj__bob">
+            <div class="float-obj__art">
+              <svg viewBox="0 0 190 120" fill="none">
+                <defs>
+                  <linearGradient id="combBody" x1="16" y1="26" x2="16" y2="100" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#52525B" />
+                    <stop offset=".42" stop-color="#27272A" />
+                    <stop offset=".72" stop-color="#18181B" />
+                    <stop offset="1" stop-color="#3F3F46" />
+                  </linearGradient>
+                  <linearGradient id="combTooth" x1="0" y1="50" x2="0" y2="96" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#3F3F46" />
+                    <stop offset=".55" stop-color="#27272A" />
+                    <stop offset="1" stop-color="#18181B" />
+                  </linearGradient>
+                  <linearGradient id="combBrass" x1="0" y1="0" x2="1" y2="1">
+                    <stop stop-color="#FCD34D" />
+                    <stop offset=".5" stop-color="#D97706" />
+                    <stop offset="1" stop-color="#92400E" />
+                  </linearGradient>
+                </defs>
+                <g transform="rotate(-4 95 60)">
+                  <rect x="18" y="29" width="158" height="30" rx="15" fill="#0C0C0E" opacity=".35" />
+                  <g fill="#0C0C0E" opacity=".35">
+                    <rect x="32" y="53" width="7" height="42" rx="3.5" /><rect x="43.5" y="53" width="7" height="42" rx="3.5" />
+                    <rect x="55" y="53" width="7" height="42" rx="3.5" /><rect x="66.5" y="53" width="7" height="42" rx="3.5" />
+                    <rect x="78" y="53" width="7" height="42" rx="3.5" /><rect x="89.5" y="53" width="7" height="42" rx="3.5" />
+                    <rect x="101" y="53" width="7" height="42" rx="3.5" /><rect x="112.5" y="53" width="7" height="42" rx="3.5" />
+                    <rect x="124" y="53" width="7" height="42" rx="3.5" /><rect x="135.5" y="53" width="7" height="42" rx="3.5" />
+                    <rect x="147" y="53" width="7" height="42" rx="3.5" /><rect x="158.5" y="53" width="7" height="42" rx="3.5" />
+                  </g>
+                  <rect x="16" y="26" width="158" height="30" rx="15" fill="url(#combBody)" />
+                  <g fill="url(#combTooth)">
+                    <rect x="30" y="50" width="7" height="42" rx="3.5" /><rect x="41.5" y="50" width="7" height="42" rx="3.5" />
+                    <rect x="53" y="50" width="7" height="42" rx="3.5" /><rect x="64.5" y="50" width="7" height="42" rx="3.5" />
+                    <rect x="76" y="50" width="7" height="42" rx="3.5" /><rect x="87.5" y="50" width="7" height="42" rx="3.5" />
+                    <rect x="99" y="50" width="7" height="42" rx="3.5" /><rect x="110.5" y="50" width="7" height="42" rx="3.5" />
+                    <rect x="122" y="50" width="7" height="42" rx="3.5" /><rect x="133.5" y="50" width="7" height="42" rx="3.5" />
+                    <rect x="145" y="50" width="7" height="42" rx="3.5" /><rect x="156.5" y="50" width="7" height="42" rx="3.5" />
+                  </g>
+                  <rect x="20" y="29" width="150" height="5" rx="2.5" fill="#D4D4D8" opacity=".2" />
+                  <rect x="20" y="35" width="150" height="1.5" rx=".75" fill="#A1A1AA" opacity=".16" />
+                  <rect x="20" y="48" width="150" height="4" rx="2" fill="#0C0C0E" opacity=".4" />
+                  <g fill="#D4D4D8" opacity=".14">
+                    <rect x="31.5" y="54" width="1.5" height="34" rx=".75" /><rect x="43" y="54" width="1.5" height="34" rx=".75" />
+                    <rect x="54.5" y="54" width="1.5" height="34" rx=".75" /><rect x="66" y="54" width="1.5" height="34" rx=".75" />
+                    <rect x="77.5" y="54" width="1.5" height="34" rx=".75" /><rect x="89" y="54" width="1.5" height="34" rx=".75" />
+                    <rect x="100.5" y="54" width="1.5" height="34" rx=".75" /><rect x="112" y="54" width="1.5" height="34" rx=".75" />
+                    <rect x="123.5" y="54" width="1.5" height="34" rx=".75" /><rect x="135" y="54" width="1.5" height="34" rx=".75" />
+                    <rect x="146.5" y="54" width="1.5" height="34" rx=".75" /><rect x="158" y="54" width="1.5" height="34" rx=".75" />
+                  </g>
+                  <rect x="150" y="29" width="5" height="24" rx="2.5" fill="url(#combBrass)" opacity=".9" />
+                  <rect x="151" y="30" width="1.5" height="22" rx=".75" fill="#FDE68A" opacity=".55" />
+                </g>
+              </svg>
+            </div>
+          </div>
+          <span class="float-obj__shadow"></span>
+        </div>
+
+        <div class="float-obj float-obj--razor">
+          <div class="float-obj__bob">
+            <div class="float-obj__art">
+              <svg viewBox="0 0 210 110" fill="none">
+                <defs>
+                  <linearGradient id="razorBlade" x1="82" y1="58" x2="200" y2="30" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FAFAF9" />
+                    <stop offset=".28" stop-color="#D6D3D1" />
+                    <stop offset=".58" stop-color="#A8A29E" />
+                    <stop offset=".82" stop-color="#E7E5E4" />
+                    <stop offset="1" stop-color="#C8C5C1" />
+                  </linearGradient>
+                  <linearGradient id="razorHandle" x1="20" y1="60" x2="80" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#52525B" />
+                    <stop offset=".3" stop-color="#27272A" />
+                    <stop offset=".68" stop-color="#18181B" />
+                    <stop offset="1" stop-color="#3F3F46" />
+                  </linearGradient>
+                  <radialGradient id="razorPivot" cx=".35" cy=".3" r=".8">
+                    <stop stop-color="#FEF3C7" />
+                    <stop offset=".45" stop-color="#D97706" />
+                    <stop offset="1" stop-color="#7C2D12" />
+                  </radialGradient>
+                </defs>
+                <g transform="rotate(-4 100 55)">
+                  <g opacity=".35" transform="translate(2 3)">
+                    <path d="M82 58 196 20c7-2 11 5 5 9L88 70c-6 2-10-3-6-12z" fill="#0C0C0E" />
+                    <path d="M78 60c-8 1-16 4-23 8l-34 18c-6 3-4 12 3 12 8 0 18-4 26-8l32-17c6-3 4-12-4-13z" fill="#0C0C0E" />
+                  </g>
+                  <path d="M82 58 196 20c7-2 11 5 5 9L88 70c-6 2-10-3-6-12z" fill="url(#razorBlade)" />
+                  <path d="M88 70 196 29" stroke="#FAFAF9" stroke-width="1.4" opacity=".7" />
+                  <path d="M86 64 190 26" stroke="#A8A29E" stroke-width="1" opacity=".55" />
+                  <path d="M92 56 186 24" stroke="#FFFFFF" stroke-width="2" opacity=".45" stroke-linecap="round" />
+                  <path d="M78 60c-8 1-16 4-23 8l-34 18c-6 3-4 12 3 12 8 0 18-4 26-8l32-17c6-3 4-12-4-13z" fill="url(#razorHandle)" />
+                  <path d="M76 65c-8 2-16 5-24 9l-25 13" stroke="#A1A1AA" stroke-width="2" opacity=".35" stroke-linecap="round" />
+                  <path d="M74 73c-7 2-14 5-21 8l-20 10" stroke="#FFFFFF" stroke-width="1" opacity=".18" stroke-linecap="round" />
+                  <circle cx="30" cy="88" r="2.6" fill="#D97706" opacity=".8" />
+                  <circle cx="80" cy="64" r="7" fill="url(#razorPivot)" />
+                  <circle cx="80" cy="64" r="7" stroke="#7C2D12" stroke-opacity=".5" stroke-width="1" />
+                  <path d="M77 64h6" stroke="#7C2D12" stroke-width="1.4" stroke-linecap="round" opacity=".7" />
+                </g>
+              </svg>
+            </div>
+          </div>
+          <span class="float-obj__shadow"></span>
+        </div>
+
+        <span class="geo-dot geo-dot--stage"></span>
+      </div>
+    </section>
+
+    <section class="booking-section" id="booking" aria-labelledby="bookingTitle">
+      <h2 class="section-title" id="bookingTitle">احجز موعدك</h2>
+      <p class="section-subtitle">خطوات قصيرة، وتذكرتك جاهزة فور التأكيد.</p>
+      <p class="demo-strip" id="demoNote">
+        <i data-lucide="flask-conical"></i>
+        <span><strong>نسخة تجريبية:</strong> كل الحجوزات وبيانات العملاء وهمية وتُحفظ على هذا المتصفح فقط. لا تُرسل رسائل ولا تُعالج مدفوعات.</span>
+        <a href="./admin.html">شاهد لوحة الحلاق</a>
+      </p>
+      <p class="notice-banner" id="storageNotice" role="alert" hidden></p>
+
+      <div class="booking-shell" id="bookingShell">
+        <div class="float-obj float-obj--pole" aria-hidden="true">
+          <div class="float-obj__bob">
+            <div class="float-obj__art">
+              <div class="barber-pole">
+                <span class="pole-finial pole-finial--top"></span>
+                <span class="pole-body">
+                  <span class="pole-stripes"></span>
+                  <span class="pole-glass"></span>
+                </span>
+                <span class="pole-finial pole-finial--bottom"></span>
+              </div>
+            </div>
+          </div>
+          <span class="float-obj__shadow"></span>
+        </div>
+
+        <span class="geo-ring geo-ring--booking" aria-hidden="true"></span>
+        <span class="geo-line geo-line--booking" aria-hidden="true"></span>
+
+        <div class="booking-panel" id="bookingPanel">
+          <nav class="booking-progress" aria-label="خطوات الحجز">
+            <span class="progress-step" data-progress-step="1"><b>01</b><span>الخدمة</span></span>
+            <span class="progress-step" data-progress-step="2"><b>02</b><span>الحلاق</span></span>
+            <span class="progress-step" data-progress-step="3"><b>03</b><span>الوقت</span></span>
+            <span class="progress-step" data-progress-step="4"><b>04</b><span>بياناتك</span></span>
+          </nav>
+
+          <form id="bookingForm" novalidate>
+            <div class="step">
+              <div class="step-head">
+                <span class="step-number">01</span>
+                <h3 class="step-title">الخدمة</h3>
+                <span class="step-sub">اختر ما يناسبك</span>
+              </div>
+              <div class="service-grid" id="servicesGrid"></div>
+            </div>
+
+            <div class="step">
+              <div class="step-head">
+                <span class="step-number">02</span>
+                <h3 class="step-title">الحلاق</h3>
+                <span class="step-sub" id="barberStepSub">متاحون اليوم</span>
+              </div>
+              <div class="barber-grid" id="barbersGrid"></div>
+            </div>
+
+            <div class="step">
+              <div class="step-head">
+                <span class="step-number">03</span>
+                <h3 class="step-title">التاريخ والوقت</h3>
+                <span class="step-sub">يومان فقط</span>
+              </div>
+              <div class="date-tabs" id="dateTabs" role="group" aria-label="اختر اليوم"></div>
+              <div class="slots-grid" id="slotsGrid" aria-label="الأوقات المتاحة"></div>
+              <p class="slot-hint" id="slotHint">اختر الخدمة والحلاق لعرض الأوقات المتاحة.</p>
+            </div>
+
+            <div class="step step--last">
+              <div class="step-head">
+                <span class="step-number">04</span>
+                <h3 class="step-title">بياناتك</h3>
+                <span class="step-sub">لإرسال تذكرة الانتظار</span>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="clientName">الاسم الأول</label>
+                  <input id="clientName" name="clientName" type="text" autocomplete="given-name" placeholder="مثال: أمين" required minlength="1" maxlength="40" aria-describedby="nameError" />
+                  <span class="field-error" id="nameError" role="alert"></span>
+                </div>
+                <div class="field">
+                  <label for="phone">رقم الهاتف</label>
+                  <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX" required minlength="10" maxlength="14" aria-describedby="phoneError" />
+                  <span class="field-error" id="phoneError" role="alert"></span>
+                </div>
+              </div>
+              <p class="form-notice" id="formNotice" role="alert"></p>
+            </div>
+          </form>
+        </div>
+
+        <aside class="summary-card" id="summaryCard" aria-label="ملخص الحجز">
+          <div class="summary-head">
+            <span class="summary-kicker">ملخص الحجز</span>
+            <span class="summary-live"><i data-lucide="circle-dot"></i> مباشر</span>
+          </div>
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>الخدمة</span>
+              <strong id="summaryService">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>الحلاق</span>
+              <strong id="summaryBarber">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>التاريخ</span>
+              <strong id="summaryDate">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>الوقت</span>
+              <strong id="summaryTime" dir="ltr">—</strong>
+            </div>
+          </div>
+          <div class="summary-total">
+            <span>الإجمالي</span>
+            <strong id="summaryPrice" dir="ltr">— DA</strong>
+          </div>
+          <button class="primary-btn" type="submit" form="bookingForm" id="confirmBtn" disabled>
+            <span>تأكيد الحجز</span>
+            <i data-lucide="arrow-left"></i>
+          </button>
+          <p class="summary-note"><i data-lucide="info"></i> الحجز متاح لليوم وللغد فقط.</p>
+          <p class="summary-note"><i data-lucide="monitor-smartphone"></i> نسخة تجريبية: يُحفظ الحجز على هذا المتصفح فقط ولا يصل إلى الحلاق بعد.</p>
+        </aside>
+      </div>
+
+      <div class="success-wrap" id="successWrap" hidden>
+        <div class="float-obj float-obj--brush" aria-hidden="true">
+          <div class="float-obj__bob">
+            <div class="float-obj__art">
+              <svg viewBox="0 0 120 190" fill="none">
+                <defs>
+                  <linearGradient id="brushBristle" x1="60" y1="8" x2="60" y2="92" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FAFAF9" />
+                    <stop offset=".55" stop-color="#E7E5E4" />
+                    <stop offset="1" stop-color="#C8C5C1" />
+                  </linearGradient>
+                  <linearGradient id="brushWood" x1="44" y1="100" x2="78" y2="178" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#B45309" />
+                    <stop offset=".35" stop-color="#92400E" />
+                    <stop offset=".7" stop-color="#78350F" />
+                    <stop offset="1" stop-color="#B45309" />
+                  </linearGradient>
+                  <linearGradient id="brushBrass" x1="44" y1="88" x2="76" y2="100" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FCD34D" />
+                    <stop offset=".4" stop-color="#D97706" />
+                    <stop offset=".75" stop-color="#B45309" />
+                    <stop offset="1" stop-color="#F59E0B" />
+                  </linearGradient>
+                  <linearGradient id="brushShine" x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#FFFFFF" stop-opacity="0" />
+                    <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".35" />
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <g transform="rotate(-3 60 95)">
+                  <path d="M60 10c-25 0-43 21-43 45 0 18 14 30 43 30s43-12 43-30C103 31 85 10 60 10z" fill="#A8A29E" opacity=".35" transform="translate(2 3)" />
+                  <path d="M60 10c-25 0-43 21-43 45 0 18 14 30 43 30s43-12 43-30C103 31 85 10 60 10z" fill="url(#brushBristle)" />
+                  <g stroke="#A8A29E" stroke-width="1" stroke-linecap="round" opacity=".4">
+                    <path d="M60 14c-12 2-22 15-26 28" />
+                    <path d="M60 14c-7 2-14 15-16 29" />
+                    <path d="M60 14c-2 2-4 15-4 30" />
+                    <path d="M60 14c3 2 6 15 7 30" />
+                    <path d="M60 14c8 2 16 15 19 28" />
+                    <path d="M60 14c13 2 24 14 28 27" />
+                  </g>
+                  <path d="M22 72c8 9 22 13 38 13s30-4 38-13c-2 12-16 20-38 20s-36-8-38-20z" fill="#78716C" opacity=".25" />
+                  <rect x="43" y="86" width="34" height="14" rx="5" fill="url(#brushBrass)" />
+                  <rect x="46" y="88" width="28" height="3" rx="1.5" fill="#FEF3C7" opacity=".55" />
+                  <rect x="46" y="95" width="28" height="2" rx="1" fill="#7C2D12" opacity=".35" />
+                  <path d="M48 100h24c0 13 5 21 5 33 0 19-7 33-17 33s-17-14-17-33c0-12 5-20 5-33z" fill="url(#brushWood)" />
+                  <path d="M54 104c-1 12-5 20-5 30 0 14 4 24 10 28" stroke="#FCD34D" stroke-width="2" opacity=".35" stroke-linecap="round" />
+                  <path d="M64 104c1 12 5 20 5 30" stroke="#78350F" stroke-width="1.5" opacity=".45" stroke-linecap="round" />
+                  <rect x="49" y="158" width="22" height="7" rx="3.5" fill="url(#brushBrass)" opacity=".9" />
+                  <rect x="44" y="100" width="32" height="70" rx="16" fill="url(#brushShine)" opacity=".25" />
+                </g>
+              </svg>
+            </div>
+          </div>
+          <span class="float-obj__shadow"></span>
+        </div>
+
+        <article class="ticket" aria-labelledby="successTitle">
+          <div class="ticket-top">
+            <span class="success-icon"><i data-lucide="circle-check"></i></span>
+            <div class="ticket-heading">
+              <h3 id="successTitle">تم تأكيد الحجز التجريبي</h3>
+              <p>هذا موعد وهمي للعرض فقط — احتفظ برقم التذكرة لتجربته في لوحة الحلاق.</p>
+            </div>
+          </div>
+
+          <div class="ticket-perforation" aria-hidden="true"></div>
+
+          <div class="ticket-id-row">
+            <span>رقم التذكرة</span>
+            <strong class="ticket-id" id="successTicketId" dir="ltr">BARB-XXXXXX</strong>
+          </div>
+
+          <div class="ticket-rows">
+            <div class="ticket-row"><span>الاسم</span><strong id="successName">—</strong></div>
+            <div class="ticket-row"><span>الخدمة</span><strong id="successService">—</strong></div>
+            <div class="ticket-row"><span>الحلاق</span><strong id="successBarber">—</strong></div>
+            <div class="ticket-row"><span>التاريخ والوقت</span><strong id="successDateTime" dir="rtl">—</strong></div>
+            <div class="ticket-row"><span>المدة التقديرية</span><strong id="successDuration" dir="ltr">—</strong></div>
+            <div class="ticket-row"><span>الإجمالي</span><strong id="successPrice" dir="ltr">— DA</strong></div>
+          </div>
+
+          <p class="ticket-note"><i data-lucide="flask-conical"></i> حجز تجريبي محفوظ على هذا المتصفح فقط. لا يصل إلى الحلاق ولا تُرسل أي رسالة تأكيد.</p>
+          <p class="ticket-note"><i data-lucide="layout-dashboard"></i> افتح لوحة الحلاق لترى هذا الموعد يظهر مباشرة.</p>
+          <button class="secondary-btn" type="button" id="newBookingBtn">
+            <i data-lucide="rotate-ccw"></i>
+            حجز موعد آخر
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="sales-section" id="contact" aria-labelledby="salesTitle">
+      <div class="sales-head">
+        <span class="eyebrow"><i data-lucide="store"></i> لماذا موقع خاص؟</span>
+        <h2 id="salesTitle">موقعك الخاص، مفتوح للحجز 24/7</h2>
+        <p>كل حلاقة يمكن أن تحصل على نسخة بهويتها واسمها. نفس التجربة التي جرّبتها، لكن بمواعيدك وأسعارك وحلاقيك.</p>
+      </div>
+
+      <div class="sales-grid">
+        <article class="sales-card">
+          <span class="sales-icon"><i data-lucide="calendar-check"></i></span>
+          <h3>حجز على مدار الساعة</h3>
+          <p>العميل يحجز من هاتفه في أي وقت، حتى وأنت مشغول بالمقص.</p>
+        </article>
+        <article class="sales-card">
+          <span class="sales-icon"><i data-lucide="phone-off"></i></span>
+          <h3>أقل مكالمات ورسائل</h3>
+          <p>المواعيد تُنظَّم مسبقاً، فلا تضيع وقتك في تنسيق المكالمات.</p>
+        </article>
+        <article class="sales-card">
+          <span class="sales-icon"><i data-lucide="list-checks"></i></span>
+          <h3>تنظيم يومك</h3>
+          <p>لوحة واضحة لكل موعد: من أكّد، من ألغى، ومن انتهى.</p>
+        </article>
+        <article class="sales-card">
+          <span class="sales-icon"><i data-lucide="badge-check"></i></span>
+          <h3>حضور احترافي</h3>
+          <p>موقع أنيق يمنح الثقة قبل أن يدخل العميل إلى المحل.</p>
+        </article>
+        <article class="sales-card">
+          <span class="sales-icon"><i data-lucide="users"></i></span>
+          <h3>اختيار الحلاق</h3>
+          <p>كل عميل يختار الحلاق الذي يفضّله والوقت الذي يناسبه.</p>
+        </article>
+        <article class="sales-card">
+          <span class="sales-icon"><i data-lucide="sparkles"></i></span>
+          <h3>تجربة عميل أفضل</h3>
+          <p>خطوات قصيرة وتأكيد فوري، بدون انتظار أو مفاوضات.</p>
+        </article>
+      </div>
+
+      <div class="sales-cta">
+        <div>
+          <h3>تريد موقعاً خاصاً بحلاقتك؟</h3>
+          <p>نسخة كاملة باسم محلك، بألوانك وخدماتك، جاهزة للعرض على عملائك.</p>
+        </div>
+        <a class="primary-btn" href="#contact" data-contact-cta>
+          <span>تواصل معنا</span>
+          <i data-lucide="arrow-left"></i>
+        </a>
+      </div>
+      <p class="sales-note"><i data-lucide="info"></i> رابط التواصل قابل للتعديل قبل العرض من إعدادات النسخة التجريبية.</p>
+    </section>
+
+    <section class="lookup-section" id="lookup" aria-labelledby="lookupTitle">
+      <div class="lookup-card">
+        <div class="lookup-head">
+          <span class="lookup-icon"><i data-lucide="ticket"></i></span>
+          <div>
+            <h2 id="lookupTitle">لديك تذكرة؟</h2>
+            <p>أدخل رقم التذكرة ورقم الهاتف معاً لعرض حجزك.</p>
+          </div>
+        </div>
+
+        <form class="lookup-form" id="lookupForm" novalidate>
+          <label class="sr-only" for="lookupTicket">رقم التذكرة</label>
+          <input id="lookupTicket" name="lookupTicket" type="text" dir="ltr" placeholder="BARB-XXXXXX" autocomplete="off" maxlength="20" required />
+          <label class="sr-only" for="lookupPhone">رقم الهاتف</label>
+          <input id="lookupPhone" name="lookupPhone" type="tel" inputmode="numeric" dir="ltr" placeholder="05XXXXXXXX" autocomplete="off" maxlength="14" required />
+          <button class="lookup-btn" type="submit">
+            <i data-lucide="search"></i>
+            عرض الحجز
+          </button>
+        </form>
+        <p class="lookup-note">لأمانك: يلزم رقم التذكرة ورقم الهاتف معاً. البحث يعمل على الحجوزات التجريبية المحفوظة في هذا المتصفح فقط.</p>
+
+        <div class="lookup-result" id="lookupResult" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© Coiffeur Pro DZ — Batna, Algérie</span>
+    <span>نسخة تجريبية · 09:00 — 21:00 · اليوم وغداً فقط</span>
+    <a href="./admin.html">لوحة الحلاق التجريبية</a>
+  </footer>
+</body>
+</html>
