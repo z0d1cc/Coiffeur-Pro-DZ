@@ -1,0 +1,12 @@
+{
+  "name": "coiffeur-pro-dz",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Coiffeur Pro DZ — barber booking front-end (Phase 0 hardening)",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
